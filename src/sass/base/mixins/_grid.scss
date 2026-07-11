@@ -22,6 +22,7 @@ $total-columns: 12;
 
   @if $span == 6 {
     &:nth-of-type(odd) {
+      clear: left;
       margin-left: 0;
     }
   }
