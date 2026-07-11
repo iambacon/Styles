@@ -15,6 +15,7 @@ All notable changes to this project will be documented in this file.
 ### Bug Fixes
 
 - **build**: Simplify the documentation build output for Azure Static Web Apps
+- **css**: Keep half-width grid items aligned when content heights differ
 
 ### Migration
 
