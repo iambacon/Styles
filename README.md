@@ -80,11 +80,15 @@ npm run docs:build
 npm run docs:serve:static
 ```
 
-Run the canonical Docker-backed suite:
+Leave the server running on port 8080. In a second terminal, run the Docker-backed suite:
 
 ```sh
 npm run backstop:test
 ```
+
+The suite captures up to five screenshots at once and compares two at a time
+to fit within 1 GB of Docker memory. Check the pass and fail counts in the
+terminal. If Docker exits with code 137, Backstop can reopen an older report.
 
 If Docker is not available, run the local Puppeteer fallback:
 

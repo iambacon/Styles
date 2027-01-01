@@ -79,10 +79,13 @@ module.exports = {
   report: ["browser"],
   engine: "puppeteer",
   engineOptions: {
+    // Avoid repeated tiles in full-page screenshots with the Docker image.
+    headless: "shell",
     args: ["--no-sandbox"],
   },
   asyncCaptureLimit: 5,
-  asyncCompareLimit: 50,
+  // Limit concurrent image comparisons to fit within 1 GB of Docker memory.
+  asyncCompareLimit: 2,
   debug: false,
   debugWindow: false,
 };
