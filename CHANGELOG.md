@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Features
 
+- **build**: Deploy the documentation site to Azure Static Web Apps on pushes to `main`
 - **css**: Add reusable spacing, colour, and grid utilities for migrated site styles
 - **css**: Scope pagination layout classes to the pagination component
 - **css**: Centre standalone images inside article content
@@ -15,12 +16,16 @@ All notable changes to this project will be documented in this file.
 ### Bug Fixes
 
 - **build**: Simplify the documentation build output for Azure Static Web Apps
+- **build**: Update dependencies to resolve all 38 npm audit findings
 - **css**: Keep half-width grid items aligned when content heights differ
+- **test**: Fix repeated sections in Backstop screenshots, reduce Docker memory use, and refresh all 120 reference screenshots
 
 ### Migration
 
 - Site-specific selectors have been removed from the library entrypoint where possible.
-- Replace `g-paging` and `g-paging-more` with `c-pagination-pages`, `c-pagination-more`, and `c-pagination-moreLink`.
+- Replace `g-paging` with `c-pagination-pages` and `g-paging-more` with `c-pagination-more`. The `c-pagination-more` class now styles the wrapper. Use `c-pagination-moreLink` on the link inside it.
+- Apply `c-articleContent` to the article body to retain the typography, link styles, and paragraph spacing previously applied to all `article` elements.
+- Replace `profile-desc` with `p-t--full p-b--full textNobel` and `metaData` with `p-t--2`.
 - Replace repeated `g-article` wrappers with the `gridHalf` utility.
 - Blog landing snapshot layout styles now live in the docs snapshot Sass and are no longer part of the library CSS.
 
